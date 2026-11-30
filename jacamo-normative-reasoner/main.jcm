@@ -1,0 +1,29 @@
+/*
+    JaCaMo Application File Template
+    --------------------------------
+
+    This file defines the initial state of the MAS (initial agents, environment, organisation, ....)
+
+    (see jacamo/doc/jcm.html for more information about what can be defined in this file)
+
+    JaCaMo 1.2
+*/
+
+mas main {
+
+    /*
+    agent bob: assembler_agent.asl {
+    }
+    */
+
+/*
+    agent assembler : assembler_agent.asl{
+      ag-class: normativereasoning.agent.NormReasonerAg("src/org/skateboard.npl")
+    }
+*/
+
+    agent production_agent : full_production_agent.asl{
+      ag-class: normativereasoning.agent.NormReasonerAg("src/org/production_rules.npl")
+    }
+
+}

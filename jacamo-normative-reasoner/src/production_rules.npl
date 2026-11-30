@@ -1,0 +1,18 @@
+scope production {
+
+    norm no_pneumatic_under_normal_demand: true
+        -> prohibition(assembler, demand(normal), pneumatic_screwdriver, `never`)
+            if unfulfilled: energy_fine(assembler).
+
+    norm prioritize_automated_loading: true
+        -> prohibition(assembler, true, manual_loading, `never`)
+            if unfulfilled: productivity_fine(assembler).
+
+    norm prioritize_vision_qc: true
+        -> prohibition(assembler, true, conventional_qc, `never`)
+            if unfulfilled: quality_fine(assembler).
+
+    sanction-rule energy_fine(Ag) : true -> sanction(Ag, fine(5)).
+    sanction-rule productivity_fine(Ag) : true -> sanction(Ag, fine(8)).
+    sanction-rule quality_fine(Ag) : true -> sanction(Ag, fine(6)).
+}
